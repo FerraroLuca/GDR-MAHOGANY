@@ -30,7 +30,8 @@ function App() {
       if (data.imageUrl) setCurrentImage(data.imageUrl);
       setGameState(GAME_STATES.PLAYING);
     } catch (error) {
-      alert("Errore di connessione con Gemini. Verifica la API KEY.");
+      console.error(error);
+      alert("Errore di connessione con Gemini. Controlla che la VITE_GEMINI_API_KEY sia impostata su Netlify.");
     } finally {
       setIsLoading(false);
     }
@@ -67,10 +68,10 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200">
+    <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-amber-500/30 selection:text-amber-200">
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-900/10 rounded-full blur-[100px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-amber-900/10 rounded-full blur-[100px]" />
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-900/10 rounded-full blur-[100px]"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-amber-900/10 rounded-full blur-[100px]"></div>
       </div>
       
       <div className="relative z-10 w-full h-full">
